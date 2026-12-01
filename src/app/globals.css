@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Core Brand & Polarity Tokens */
+  --color-brand-hex: #EE6200;
+  --color-brand-hover-hex: #D15600;
+  --color-light-hex: #F3F6F4;
+  --color-dark-hex: #262626;
+
+  /* Semantic Surface & Ink Tokens (Light Mode) */
+  --surface: var(--color-light-hex);
+  --surface-elevated: #FFFFFF;
+  --surface-muted: #E5EAE7;
+  --ink: var(--color-dark-hex);
+  --ink-muted: #575757;
+  --border: rgba(38, 38, 38, 0.14);
+
+  /* Brand Accent Tokens (Invariant across modes) */
+  --brand: var(--color-brand-hex);
+  --brand-hover: var(--color-brand-hover-hex);
+  --brand-foreground: var(--color-light-hex);
+  --brand-soft: rgba(238, 98, 0, 0.12);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Semantic Surface & Ink Tokens (Dark Mode Inverted) */
+  --surface: var(--color-dark-hex);
+  --surface-elevated: #303030;
+  --surface-muted: #1D1D1D;
+  --ink: var(--color-light-hex);
+  --ink-muted: #BCC2BE;
+  --border: rgba(243, 246, 244, 0.16);
+
+  /* Brand Accent Tokens remain #EE6200 */
+  --brand: var(--color-brand-hex);
+  --brand-hover: #FF761A;
+  --brand-foreground: var(--color-light-hex);
+  --brand-soft: rgba(238, 98, 0, 0.18);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+
+  --color-background: var(--surface);
+  --color-foreground: var(--ink);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--surface);
+    color: var(--ink);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background-color: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease;
+  }
+
+  ::selection {
+    background-color: var(--brand);
+    color: var(--brand-foreground);
+  }
 }

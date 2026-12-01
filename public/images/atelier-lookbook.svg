@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" rx="24" fill="#262626" />
+  <rect x="36" y="36" width="728" height="528" rx="16" stroke="#F3F6F4" stroke-opacity="0.16" stroke-width="2" />
+  <circle cx="400" cy="220" r="88" stroke="#EE6200" stroke-width="10" />
+  <circle cx="400" cy="220" r="22" fill="#EE6200" />
+  <circle cx="400" cy="390" r="22" fill="#F3F6F4" />
+  <line x1="160" y1="470" x2="640" y2="470" stroke="#F3F6F4" stroke-opacity="0.24" stroke-width="2" />
+  <text x="400" y="516" text-anchor="middle" fill="#F3F6F4" font-family="system-ui, sans-serif" font-size="18" letter-spacing="6">COLON ATELIER // ARCHIVE</text>
+</svg>
